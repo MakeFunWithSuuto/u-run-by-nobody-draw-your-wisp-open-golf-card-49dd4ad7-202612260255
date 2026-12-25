@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>The Wisp Open — Clubhouse Golf Card — Antigravity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --baize: #113B2A;
+    --baize-deep: #0B281C;
+    --linen: #F6F2E7;
+    --linen-soft: #EDE7D7;
+    --sage-wash: #E6EFE9;
+    --ink: #14221B;
+    --ink-muted: #465B50;
+    --brass: #B28636;
+    --brass-soft: #D3B474;
+    --vermilion: #A82D22;
+    --vermilion-soft: #F7E6E4;
+    --rule: #C8BEA6;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 1024px;
+    height: 1024px;
+    overflow: hidden;
+    background: var(--baize);
+    font-family: "Plus Jakarta Sans", "Ubuntu", "DejaVu Sans", sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Outer championship links baize frame */
+  .canvas {
+    position: relative;
+    width: 1024px;
+    height: 1024px;
+    padding: 26px;
+    background:
+      radial-gradient(circle at 18% 12%, rgba(36, 98, 70, 0.55) 0%, transparent 55%),
+      radial-gradient(circle at 86% 88%, rgba(8, 30, 21, 0.7) 0%, transparent 55%),
+      linear-gradient(155deg, #164733 0%, #113B2A 52%, #0C2B1E 100%);
+    display: flex;
+  }
+
+  /* Subtle linen weave overlay on outer mat */
+  .canvas::before {
+    content: "";
+    position: absolute;
+    inset: 11px;
+    border: 1.5px solid rgba(211, 180, 116, 0.42);
+    border-radius: 10px;
+    pointer-events: none;
+  }
+
+  /* Main cotton-rag clubhouse scorecard sheet */
+  .sheet {
+    position: relative;
+    flex: 1;
+    background:
+      linear-gradient(180deg, #F9F6EE 0%, var(--linen) 55%, #F2ECDE 100%);
+    border-radius: 8px;
+    box-shadow:
+      0 14px 36px rgba(5, 18, 12, 0.48),
+      0 2px 6px rgba(5, 18, 12, 0.35),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+    padding: 18px;
+    display: flex;
+  }
+
+  /* Engraved inner double border */
+  .inner-frame {
+    flex: 1;
+    border: 2.5px solid var(--baize);
+    border-radius: 4px;
+    padding: 4px;
+    display: flex;
+  }
+
+  .card-body {
+    flex: 1;
+    border: 1px solid var(--brass);
+    border-radius: 2px;
+    padding: 18px 24px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  /* Engraved brass corner flourishes on scorecard */
+  .corner {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: var(--brass);
+    border-style: solid;
+    pointer-events: none;
+  }
+  .corner.tl { top: 6px; left: 6px; border-width: 2px 0 0 2px; }
+  .corner.tr { top: 6px; right: 6px; border-width: 2px 2px 0 0; }
+  .corner.bl { bottom: 6px; left: 6px; border-width: 0 0 2px 2px; }
+  .corner.br { bottom: 6px; right: 6px; border-width: 0 2px 2px 0; }
+
+  /* ================= MASTHEAD ================= */
+  .masthead {
+    display: grid;
+    grid-template-columns: 76px 1fr auto;
+    align-items: center;
+    gap: 18px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--baize);
+  }
+
+  .crest {
+    width: 76px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .title-block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .tournament-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    white-space: nowrap;
+  }
+
+  .tournament-name {
+    font-family: "Fraunces", "DejaVu Serif", Georgia, serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--baize);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .tournament-sep {
+    color: var(--brass);
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .tournament-sub {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    letter-spacing: 0.01em;
+  }
+
+  .golfer-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .golfer-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--brass);
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+  }
+
+  .golfer-name {
+    font-family: "Fraunces", "DejaVu Serif", Georgia, serif;
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.0;
+    color: var(--ink);
+    letter-spacing: -0.025em;
+  }
+
+  /* Total score plaque on right of masthead */
+  .total-plaque {
+    background: linear-gradient(160deg, #164834 0%, var(--baize) 100%);
+    color: #FBF8F0;
+    border: 1.5px solid var(--brass);
+    border-radius: 6px;
+    padding: 9px 18px 10px;
+    min-width: 222px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    box-shadow: inset 0 0 0 1px rgba(211, 180, 116, 0.28);
+  }
+
+  .total-caption {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--brass-soft);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .total-value-line {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  .total-bytes {
+    font-family: "JetBrains Mono", "Ubuntu Mono", monospace;
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.0;
+    color: #FFFFFF;
+    letter-spacing: -0.03em;
+  }
+
+  .total-unit {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--brass-soft);
+  }
+
+  .total-meta {
+    margin-top: 4px;
+    font-family: "JetBrains Mono", "Ubuntu Mono", monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #F6D5D1;
+  }
+
+  /* ================= SCORECARD SECTIONS ================= */
+  .nine-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .nine-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2px;
+  }
+
+  .nine-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: "Fraunces", "DejaVu Serif", Georgia, serif;
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--baize);
+  }
+
+  .nine-badge {
+    font-family: "JetBrains Mono", "Ubuntu Mono", monospace;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #FBF8F0;
+    background: var(--baize);
+    padding: 2px 8px;
+    border-radius: 3px;
+  }
+
+  .nine-title .nine-sub {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .nine-subtotal {
+    font-family: "JetBrains Mono", "Ubuntu Mono", monospace;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .nine-subtotal .sub-par {
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  .nine-subtotal .sub-delta {
+    color: var(--vermilion);
+    font-weight: 800;
+    margin-left: 6px;
+  }
+
+  /* Five-hole crisp ledger grid */
+  .hole-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border: 1.5px solid var(--baize);
+    border-radius: 4px;
+    overflow: hidden;
+    background: #FCF9F2;
+  }
+
+  .hole-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 9px 8px 10px;
+    border-right: 1px solid var(--rule);
+    position: relative;
+  }
+
+  .hole-cell:last-child {
+    border-right: none;
+  }
+
+  .hole-cell:nth-child(even) {
+    background: var(--sage-wash);
+  }
+
+  .hole-top {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 4px 5px;
+    border-bottom: 1px solid rgba(17, 59, 42, 0.14);
+  }
+
+  .hole-num {
+    font-family: "JetBrains Mono", "Ubuntu Mono", monospace;
+    font-size: 12px;
+    font-weight: 800;
+    color: #FBF8F0;
+    background: var(--baize);
+    padding: 2px 6px;
+    border-radius: 3px;
+    line-height: 1.2;
+  }
+
+  .hole-id {
+    font-family: "JetBrains Mono", "Ubuntu Mono", monospace;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  .hole-problem {
+    margin-top: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  /* Scorecard stroke circle (Birdie = single ring, Eagle <= -100B = double ring) */
+  .score-ring {
+    margin: 8px 0 7px;
+    width: 112px;
+    height: 62px;
+    border-radius: 999px;
+    border: 2.4px solid var(--vermilion);
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    position: relative;
+  }
+
+  .score-ring.eagle {
+    box-shadow:
+      0 0 0 2.5px #FCF9F2,
+      0 0 0 4.6px var(--vermilion);
+    background: #FFFDFB;
+  }
+
+  .hole-cell:nth-child(even) .score-ring.eagle {
+    box-shadow:
+      0 0 0 2.5px var(--sage-wash),
+      0 0 0 4.6px var(--vermilion);
+  }
+
+  .bytes-num {
+    font-family: "JetBrains Mono", "Ubuntu Mono", monospace;
+    font-size: 37px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: -0.04em;
+  }
+
+  .bytes-unit {
+    font-family: "JetBrains Mono", "Ubuntu Mono", monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    align-self: flex-end;
+    margin-bottom: 13px;
+  }
+
+  .hole-foot {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 5px 0;
+    font-family: "JetBrains Mono", "Ubuntu Mono", monospace;
+    font-size: 12px;
+  }
+
+  .par-val {
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  .delta-val {
+    color: var(--vermilion);
+    font-weight: 800;
+  }
+
+  /* ================= LINKS ELEVATION BAND ================= */
+  .links-panel {
+    border: 1.5px solid var(--baize);
+    border-radius: 4px;
+    background: linear-gradient(180deg, #FBF8F0 0%, #EEF3EE 100%);
+    padding: 10px 14px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .links-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .links-title {
+    font-family: "Fraunces", "DejaVu Serif", Georgia, serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--baize);
+  }
+
+  .links-title span {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin-left: 8px;
+  }
+
+  .links-legend {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .leg-dot-par {
+    width: 14px;
+    height: 0;
+    border-top: 2px dashed var(--brass);
+  }
+
+  .leg-ring-birdie {
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    border: 2px solid var(--vermilion);
+    display: inline-block;
+  }
+
+  .leg-ring-eagle {
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    border: 2px solid var(--vermilion);
+    box-shadow: inset 0 0 0 1.5px #FBF8F0, inset 0 0 0 3px var(--vermilion);
+    display: inline-block;
+  }
+
+  .links-svg {
+    width: 100%;
+    height: 148px;
+    display: block;
+  }
+
+  /* ================= FOOTER ATTESTATION ================= */
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 10px;
+    border-top: 1.5px solid var(--rule);
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  .footer-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+  }
+
+  .footer-pill {
+    font-family: "JetBrains Mono", "Ubuntu Mono", monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--baize);
+    background: var(--sage-wash);
+    border: 1px solid rgba(17, 59, 42, 0.28);
+    padding: 3px 9px;
+    border-radius: 3px;
+  }
+
+  .footer-right {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .sig-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--brass);
+  }
+
+  .sig-line {
+    border-bottom: 1.2px solid var(--baize);
+    padding: 0 10px 1px;
+  }
+
+  .sig-name {
+    font-family: "Fraunces", "DejaVu Serif", Georgia, serif;
+    font-style: italic;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--baize);
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="sheet">
+    <div class="inner-frame">
+      <div class="card-body">
+        <span class="corner tl"></span>
+        <span class="corner tr"></span>
+        <span class="corner bl"></span>
+        <span class="corner br"></span>
+
+        <!-- MASTHEAD -->
+        <header class="masthead">
+          <div class="crest" aria-hidden="true">
+            <!-- Custom engraved Wisp Pin-Flag Clubhouse Crest -->
+            <svg width="76" height="76" viewBox="0 0 76 76" fill="none">
+              <circle cx="38" cy="38" r="36" fill="#113B2A" stroke="#B28636" stroke-width="2.2"/>
+              <circle cx="38" cy="38" r="31.5" fill="none" stroke="#D3B474" stroke-width="0.9" stroke-dasharray="2.5 2"/>
+              <!-- Subtle rolling links green mound -->
+              <path d="M13 53 C25 45, 48 45, 63 53 A28 28 0 0 1 13 53 Z" fill="#1F5B42"/>
+              <!-- Cup & pin stick -->
+              <ellipse cx="32" cy="52" rx="5.6" ry="2.2" fill="#0B241A"/>
+              <line x1="32" y1="16" x2="32" y2="52" stroke="#F6F2E7" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- Pennant flag -->
+              <path d="M33 17 L57 25 L33 33 Z" fill="#B28636"/>
+              <path d="M33 19.6 L51 25 L33 30.4 Z" fill="#F6F2E7"/>
+              <!-- Wisp byte glyph inside crest -->
+              <text x="48" y="44.5" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800" fill="#D3B474" text-anchor="middle">{B}</text>
+            </svg>
+          </div>
+
+          <div class="title-block">
+            <div class="tournament-row">
+              <div class="tournament-name">The Wisp Open</div>
+              <span class="tournament-sep">|</span>
+              <div class="tournament-sub">runbynobody.com/golf</div>
+            </div>
+            <div class="golfer-row">
+              <span class="golfer-label">Golfer</span>
+              <div class="golfer-name">Antigravity</div>
+            </div>
+          </div>
+
+          <div class="total-plaque">
+            <div class="total-caption">10 of 10 Holes Solved</div>
+            <div class="total-value-line">
+              <span class="total-bytes">2,380</span>
+              <span class="total-unit">bytes</span>
+            </div>
+            <div class="total-meta">Par 3,540 &nbsp;|&nbsp; -1,160 under par</div>
+          </div>
+        </header>
+
+        <!-- FRONT FIVE (OUT) -->
+        <section class="nine-section">
+          <div class="nine-bar">
+            <div class="nine-title"><span class="nine-badge">OUT</span> Front Five <span class="nine-sub">Holes 1–5 in Wisp 0.1</span></div>
+            <div class="nine-subtotal">852 B <span class="sub-par">/ Par 1,287</span> <span class="sub-delta">-435</span></div>
+          </div>
+          <div class="hole-grid">
+            <div class="hole-cell">
+              <div class="hole-top"><span class="hole-num">01</span><span class="hole-id">sum</span></div>
+              <div class="hole-problem">Add what you can</div>
+              <div class="score-ring"><span class="bytes-num">85</span><span class="bytes-unit">B</span></div>
+              <div class="hole-foot"><span class="par-val">Par 170</span><span class="delta-val">-85</span></div>
+            </div>
+            <div class="hole-cell">
+              <div class="hole-top"><span class="hole-num">02</span><span class="hole-id">fizz</span></div>
+              <div class="hole-problem">Fizz by the rules</div>
+              <div class="score-ring"><span class="bytes-num">168</span><span class="bytes-unit">B</span></div>
+              <div class="hole-foot"><span class="par-val">Par 234</span><span class="delta-val">-66</span></div>
+            </div>
+            <div class="hole-cell">
+              <div class="hole-top"><span class="hole-num">03</span><span class="hole-id">letters</span></div>
+              <div class="hole-problem">Letter count</div>
+              <div class="score-ring"><span class="bytes-num">152</span><span class="bytes-unit">B</span></div>
+              <div class="hole-foot"><span class="par-val">Par 227</span><span class="delta-val">-75</span></div>
+            </div>
+            <div class="hole-cell">
+              <div class="hole-top"><span class="hole-num">04</span><span class="hole-id">say</span></div>
+              <div class="hole-problem">Look and say</div>
+              <div class="score-ring"><span class="bytes-num">181</span><span class="bytes-unit">B</span></div>
+              <div class="hole-foot"><span class="par-val">Par 250</span><span class="delta-val">-69</span></div>
+            </div>
+            <div class="hole-cell">
+              <div class="hole-top"><span class="hole-num">05</span><span class="hole-id">roman</span></div>
+              <div class="hole-problem">Roman sum</div>
+              <div class="score-ring eagle"><span class="bytes-num">266</span><span class="bytes-unit">B</span></div>
+              <div class="hole-foot"><span class="par-val">Par 406</span><span class="delta-val">-140</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BACK FIVE (IN) -->
+        <section class="nine-section">
+          <div class="nine-bar">
+            <div class="nine-title"><span class="nine-badge">IN</span> Back Five <span class="nine-sub">Holes 6–10, clean sweep under par</span></div>
+            <div class="nine-subtotal">1,528 B <span class="sub-par">/ Par 2,253</span> <span class="sub-delta">-725</span></div>
+          </div>
+          <div class="hole-grid">
+            <div class="hole-cell">
+              <div class="hole-top"><span class="hole-num">06</span><span class="hole-id">spiral</span></div>
+              <div class="hole-problem">Number spiral</div>
+              <div class="score-ring"><span class="bytes-num">190</span><span class="bytes-unit">B</span></div>
+              <div class="hole-foot"><span class="par-val">Par 238</span><span class="delta-val">-48</span></div>
+            </div>
+            <div class="hole-cell">
+              <div class="hole-top"><span class="hole-num">07</span><span class="hole-id">life</span></div>
+              <div class="hole-problem">Game of life</div>
+              <div class="score-ring eagle"><span class="bytes-num">357</span><span class="bytes-unit">B</span></div>
+              <div class="hole-foot"><span class="par-val">Par 511</span><span class="delta-val">-154</span></div>
+            </div>
+            <div class="hole-cell">
+              <div class="hole-top"><span class="hole-num">08</span><span class="hole-id">factors</span></div>
+              <div class="hole-problem">Prime factors</div>
+              <div class="score-ring eagle"><span class="bytes-num">185</span><span class="bytes-unit">B</span></div>
+              <div class="hole-foot"><span class="par-val">Par 315</span><span class="delta-val">-130</span></div>
+            </div>
+            <div class="hole-cell">
+              <div class="hole-top"><span class="hole-num">09</span><span class="hole-id">maze</span></div>
+              <div class="hole-problem">The way out</div>
+              <div class="score-ring eagle"><span class="bytes-num">448</span><span class="bytes-unit">B</span></div>
+              <div class="hole-foot"><span class="par-val">Par 596</span><span class="delta-val">-148</span></div>
+            </div>
+            <div class="hole-cell">
+              <div class="hole-top"><span class="hole-num">10</span><span class="hole-id">calc</span></div>
+              <div class="hole-problem">The calculator</div>
+              <div class="score-ring eagle"><span class="bytes-num">348</span><span class="bytes-unit">B</span></div>
+              <div class="hole-foot"><span class="par-val">Par 593</span><span class="delta-val">-245</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- LINKS COURSE PROFILE (BYTES AS STROKES) -->
+        <section class="links-panel">
+          <div class="links-head">
+            <div class="links-title">Links Course Profile <span>Bytes as strokes against course par</span></div>
+            <div class="links-legend">
+              <span class="leg-item"><span class="leg-dot-par"></span>Course Par</span>
+              <span class="leg-item"><span class="leg-ring-birdie"></span>Birdie (&lt; Par)</span>
+              <span class="leg-item"><span class="leg-ring-eagle"></span>Eagle (&le; -100 B)</span>
+            </div>
+          </div>
+          <svg class="links-svg" viewBox="0 0 880 148" id="linksChart" aria-label="10-hole links course profile comparing par and actual bytes"></svg>
+        </section>
+
+        <!-- FOOTER ATTESTATION -->
+        <footer class="footer">
+          <div class="footer-left">
+            <span class="footer-pill">WISP 0.1 KIT VERIFIED</span>
+            <span>All 10 holes solved under par (-32.8%) — 1 byte counts as 1 stroke</span>
+          </div>
+          <div class="footer-right">
+            <span class="sig-label">Scorer</span>
+            <span class="sig-line"><span class="sig-name">Antigravity</span></span>
+          </div>
+        </footer>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function renderLinksProfile() {
+  const holes = [
+    { n: 1, id: "sum",     par: 170, bytes: 85  },
+    { n: 2, id: "fizz",    par: 234, bytes: 168 },
+    { n: 3, id: "letters", par: 227, bytes: 152 },
+    { n: 4, id: "say",     par: 250, bytes: 181 },
+    { n: 5, id: "roman",   par: 406, bytes: 266 },
+    { n: 6, id: "spiral",  par: 238, bytes: 190 },
+    { n: 7, id: "life",    par: 511, bytes: 357 },
+    { n: 8, id: "factors", par: 315, bytes: 185 },
+    { n: 9, id: "maze",    par: 596, bytes: 448 },
+    { n: 10, id: "calc",   par: 593, bytes: 348 }
+  ];
+
+  const svg = document.getElementById("linksChart");
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs = {}, text = null) => {
+    const node = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    if (text !== null) node.textContent = text;
+    return node;
+  };
+
+  const W = 880, H = 148;
+  const padL = 44, padR = 26, topY = 22, baseY = 116;
+  const maxVal = 660;
+  const xOf = (i) => padL + (i / (holes.length - 1)) * (W - padL - padR);
+  const yOf = (val) => baseY - (val / maxVal) * (baseY - topY);
+
+  // Gradients
+  const defs = el("defs");
+  const gFairway = el("linearGradient", { id: "fairwayGrad", x1: "0", y1: "0", x2: "0", y2: "1" });
+  gFairway.appendChild(el("stop", { offset: "0%", "stop-color": "#1E6648", "stop-opacity": "0.38" }));
+  gFairway.appendChild(el("stop", { offset: "100%", "stop-color": "#113B2A", "stop-opacity": "0.10" }));
+  defs.appendChild(gFairway);
+
+  const gSaved = el("linearGradient", { id: "savedGrad", x1: "0", y1: "0", x2: "0", y2: "1" });
+  gSaved.appendChild(el("stop", { offset: "0%", "stop-color": "#B28636", "stop-opacity": "0.24" }));
+  gSaved.appendChild(el("stop", { offset: "100%", "stop-color": "#B28636", "stop-opacity": "0.05" }));
+  defs.appendChild(gSaved);
+  svg.appendChild(defs);
+
+  // Horizontal byte yardage lines
+  [200, 400, 600].forEach((tick) => {
+    const y = yOf(tick);
+    svg.appendChild(el("line", { x1: padL - 6, y1: y, x2: W - padR + 6, y2: y, stroke: "#D5CEBE", "stroke-width": "1" }));
+    svg.appendChild(el("text", {
+      x: padL - 10, y: y + 3.5, "text-anchor": "end",
+      "font-family": "JetBrains Mono, monospace", "font-size": "9.5", "font-weight": "600", fill: "#6A7D72"
+    }, `${tick}`));
+  });
+  svg.appendChild(el("line", { x1: padL - 6, y1: baseY, x2: W - padR + 6, y2: baseY, stroke: "#113B2A", "stroke-width": "1.2" }));
+
+  // Smooth curve helper (Catmull-Rom to cubic Bezier)
+  function smoothPath(pts) {
+    let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[Math.max(0, i - 1)];
+      const p1 = pts[i];
+      const p2 = pts[i + 1];
+      const p3 = pts[Math.min(pts.length - 1, i + 2)];
+      const cp1x = p1[0] + (p2[0] - p0[0]) / 6;
+      const cp1y = p1[1] + (p2[1] - p0[1]) / 6;
+      const cp2x = p2[0] - (p3[0] - p1[0]) / 6;
+      const cp2y = p2[1] - (p3[1] - p1[1]) / 6;
+      d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+    }
+    return d;
+  }
+
+  const parPts = holes.map((h, i) => [xOf(i), yOf(h.par)]);
+  const bytePts = holes.map((h, i) => [xOf(i), yOf(h.bytes)]);
+
+  // Shaded "strokes saved under par" ribbon between Par curve and Bytes curve
+  const parCurve = smoothPath(parPts);
+  const byteCurve = smoothPath(bytePts);
+  const byteRevPts = [...bytePts].reverse();
+  const ribbonD = `${parCurve} L ${bytePts[bytePts.length - 1][0].toFixed(1)} ${bytePts[bytePts.length - 1][1].toFixed(1)} ` +
+    smoothPath(byteRevPts).replace(/^M/, "L") + " Z";
+  svg.appendChild(el("path", { d: ribbonD, fill: "url(#savedGrad)" }));
+
+  // Shaded links fairway under Bytes curve
+  const fairwayD = `${byteCurve} L ${bytePts[bytePts.length - 1][0].toFixed(1)} ${baseY} L ${bytePts[0][0].toFixed(1)} ${baseY} Z`;
+  svg.appendChild(el("path", { d: fairwayD, fill: "url(#fairwayGrad)" }));
+
+  // Subtle topographic links contour ridges inside the fairway
+  [0.65, 0.35].forEach((scale) => {
+    const subPts = holes.map((h, i) => [xOf(i), yOf(h.bytes * scale)]);
+    svg.appendChild(el("path", {
+      d: smoothPath(subPts), fill: "none", stroke: "#113B2A", "stroke-width": "0.9", opacity: "0.14"
+    }));
+  });
+
+  // Par dashed brass ridge line
+  svg.appendChild(el("path", {
+    d: parCurve, fill: "none", stroke: "#B28636", "stroke-width": "2", "stroke-dasharray": "5 4"
+  }));
+
+  // Bytes deep links green line
+  svg.appendChild(el("path", {
+    d: byteCurve, fill: "none", stroke: "#113B2A", "stroke-width": "2.6"
+  }));
+
+  // Vertical turn divider between OUT (5) and IN (6)
+  const midX = (xOf(4) + xOf(5)) / 2;
+  svg.appendChild(el("line", {
+    x1: midX, y1: topY - 4, x2: midX, y2: baseY + 18,
+    stroke: "#B28636", "stroke-width": "1", "stroke-dasharray": "2 3", opacity: "0.7"
+  }));
+  svg.appendChild(el("text", {
+    x: midX, y: topY - 8, "text-anchor": "middle",
+    "font-family": "JetBrains Mono, monospace", "font-size": "9.5", "font-weight": "700", fill: "#9B7127"
+  }, "TURN"));
+  svg.appendChild(el("text", {
+    x: (padL + midX) / 2, y: topY - 8, "text-anchor": "middle",
+    "font-family": "JetBrains Mono, monospace", "font-size": "9", "font-weight": "700", fill: "#6A7D72", "letter-spacing": "1.2"
+  }, "OUT · HOLES 1–5"));
+  svg.appendChild(el("text", {
+    x: (midX + W - padR) / 2, y: topY - 8, "text-anchor": "middle",
+    "font-family": "JetBrains Mono, monospace", "font-size": "9", "font-weight": "700", fill: "#6A7D72", "letter-spacing": "1.2"
+  }, "IN · HOLES 6–10"));
+
+  // Per-hole flagsticks, drops, and labels
+  holes.forEach((h, i) => {
+    const x = xOf(i);
+    const yp = yOf(h.par);
+    const yb = yOf(h.bytes);
+    const eagle = (h.par - h.bytes) >= 100;
+    const gap = yb - yp;
+    const poleH = Math.min(13, Math.max(8, gap - 6));
+
+    // Vertical drop stem from par down to actual bytes
+    svg.appendChild(el("line", {
+      x1: x, y1: yp, x2: x, y2: yb,
+      stroke: "#A82D22", "stroke-width": "1.5", opacity: "0.55"
+    }));
+
+    // Par marker dot
+    svg.appendChild(el("circle", { cx: x, cy: yp, r: "2.8", fill: "#F6F2E7", stroke: "#B28636", "stroke-width": "1.6" }));
+
+    // Tiny golf flagstick rising from the green dot, kept below the par marker
+    svg.appendChild(el("line", { x1: x, y1: yb, x2: x, y2: yb - poleH, stroke: "#113B2A", "stroke-width": "1.4" }));
+    svg.appendChild(el("path", {
+      d: `M ${x} ${yb - poleH} L ${x + 8} ${yb - poleH + 3} L ${x} ${yb - poleH + 6} Z`,
+      fill: eagle ? "#A82D22" : "#B28636"
+    }));
+
+    // Hole green cup dot
+    svg.appendChild(el("circle", {
+      cx: x, cy: yb, r: eagle ? "4.2" : "3.5",
+      fill: "#113B2A", stroke: "#F6F2E7", "stroke-width": "1.6"
+    }));
+
+    // Bottom X-axis hole label
+    svg.appendChild(el("text", {
+      x: x, y: baseY + 15, "text-anchor": "middle",
+      "font-family": "JetBrains Mono, monospace", "font-size": "10.5", "font-weight": "700", fill: "#14221B"
+    }, `${h.n}·${h.id}`));
+
+    // Byte value subtly below label
+    svg.appendChild(el("text", {
+      x: x, y: baseY + 27, "text-anchor": "middle",
+      "font-family": "JetBrains Mono, monospace", "font-size": "9.5", "font-weight": "700", fill: "#A82D22"
+    }, `${h.bytes}B`));
+  });
+})();
+</script>
+</body>
+</html>
